@@ -1,0 +1,31 @@
+#include <stdio.h>
+
+int main(void) {
+ 
+ char text[128];
+ 
+ printf("Enter: ");
+ 
+ if (fgets(text, sizeof(text), stdin) == NULL) {
+   
+   return 1;
+   
+ }
+ 
+ int length = 0;
+ char const *pointer = text;
+ 
+ while (*pointer != '\0') {
+  
+  if (*pointer != '\n') {
+   
+   length++;
+    
+  }
+  *pointer++;
+ }
+ 
+ printf("Length of string is: %d\n", length);
+ return 0;
+ 
+}
