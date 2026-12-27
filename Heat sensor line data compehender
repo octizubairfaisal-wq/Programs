@@ -1,0 +1,18 @@
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+
+int main(void) {
+
+    char line[128];
+    printf("Enter: ");
+    if (fgets(line, sizeof(line), stdin) != NULL) {
+        for (int i = 0; i <= ; i++) {
+            
+        }
+    }
+    else {
+        printf("Error.\n");
+    }
+
+}
