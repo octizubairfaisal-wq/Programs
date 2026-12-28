@@ -15,34 +15,36 @@ bool minutesvalid = false;
 bool secondsvalid = false;
 bool tempvalid = false;
 
-    if (((line[5]) == "1") || (line[5] == "2")) && (isdigit(line[6]) && (isdigit(line[7]) && (isdigit(line[8]))) {
-        yearvalid = true;
-    }
-    if (((line[5]) == "1") || (line[5] == "2")) && (isdigit(line[6])
-        monthvalid = true;
-    }
-    if (((line[13]) == "0") || (line[13] == "1") || (line[13] == "2") || (line[13] == "3")) && (isdigit(line[14])) {
-        dayvalid = true;
-    }
-    if (((line[16]) == "0") || (line[16] == "1") || (line[16] == "2")) && (isdigit(line[17])) {
-        hourvalid = true;
-    }
-    if ((48 =< line[19] <= 53) && (isdigit(line[20]))) {
-        minutesvalid = true;
-    }
-    if ((48 =< line[22] <= 53) && (isdigit(line[23]))) {
-        secondsvalid = true;
-    }
-    if ((isdigit(line[25])) && (isdigit(line[26])) && (isdigit(line[28]))) {
-        tempvalid = true;
-    }
-
     bool correct = false;
     printf("Enter the heat sensor line here. Please use celsius temperatures, a YYYY-MM-DD format, and military time. Thanks! Enter: \n");
     if (fgets(line, sizeof(line), stdin) != NULL) {
-        if ((strncmp(line, "TEMP,", 5) == 0) && (line[9] == '-') && (line[12] == '-') && (line[18] == ':') && (line[21] == ':') && (line[24] == ',') && (line[27] == '.') && (line[29] == ',') && ((strncmp(line + 30, "OKO", 3) == 0) || (strncmp(line + 30, "NOK", 3) == 0)) && (yearvalid == true) && (monthvalid == true) && (dayvalid == true) && (hourvalid == true) && (minutesvalid == true) && (secondsvalid == true) && (tempvalid == true) {
+         if ((((line[5]) == '1') || (line[5] == '2')) && (isdigit(line[6]) && (isdigit(line[7]) && (isdigit(line[8]))))) {
+            yearvalid = true;
+        }
+        if ((((line[10]) == '0') || (line[10] == '1')) && (isdigit(line[11]))) {
+            monthvalid = true;
+        }
+        if ((((line[13]) == '0') || (line[13] == '1') || (line[13] == '2') || (line[13] == '3')) && (isdigit(line[14]))) {
+            dayvalid = true;
+        }
+        if ((((line[16]) == '0') || (line[16] == '1') || (line[16] == '2')) && (isdigit(line[17]))) {
+            hourvalid = true;
+        }
+        if ((48 <= line[19]) && (line[19] <= 53) && (isdigit(line[20]))) {
+            minutesvalid = true;
+        }
+        if ((48 <= line[22]) && (line[22] <= 53) && (isdigit(line[23]))) {
+            secondsvalid = true;
+        }
+        if ((isdigit(line[25])) && (isdigit(line[26])) && (isdigit(line[28]))) {
+            tempvalid = true;
+        }
+        if ((strncmp(line, "TEMP,", 5) == 0) && (line[9] == '-') && (line[12] == '-') && (line[18] == ':') && (line[21] == ':') && (line[24] == ',') && (line[27] == '.') && (line[29] == ',') && ((strncmp(line + 30, "OKO", 3) == 0) || (strncmp(line + 30, "NOK", 3) == 0)) && (yearvalid == true) && (monthvalid == true) && (dayvalid == true) && (hourvalid == true) && (minutesvalid == true) && (secondsvalid == true) && (tempvalid == true)) {
             correct = true;
             printf("Valid data!\n");
+        }
+        else {
+            printf("Invalid.\n");
         }
     }
     else {
